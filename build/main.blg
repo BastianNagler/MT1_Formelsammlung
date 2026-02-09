@@ -1,0 +1,9 @@
+[0] Config.pm:328> INFO - This is Biber 2.21
+[1] Config.pm:331> INFO - Logfile is 'c:/Users/basti/OneDrive/Studium/MT1/Klausur_Vorbereitung/build/main.blg'
+[282] biber-MSWIN64:342> INFO - === 
+[372] Biber.pm:421> INFO - Reading 'c:/Users/basti/OneDrive/Studium/MT1/Klausur_Vorbereitung/build/main.bcf'
+[679] Biber.pm:1002> INFO - Found 0 citekeys in bib section 0
+[724] bbl.pm:676> INFO - Writing 'c:/Users/basti/OneDrive/Studium/MT1/Klausur_Vorbereitung/build/main.bbl' with encoding 'UTF-8'
+[724] bbl.pm:779> INFO - Output to c:/Users/basti/OneDrive/Studium/MT1/Klausur_Vorbereitung/build/main.bbl
+[725] Biber.pm:132> WARN - The file 'c:/Users/basti/OneDrive/Studium/MT1/Klausur_Vorbereitung/build/main.bcf' does not contain any citations!
+[725] Biber.pm:134> INFO - WARNINGS: 1

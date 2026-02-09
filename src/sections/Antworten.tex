@@ -1,0 +1,339 @@
+\section{Kalibrierung}
+    \begin{itemize}
+        \item \textbf{Kalibrierung: } Zusammenhang zwischen Messwert und wahrem Wert herstellen.
+            Kein Eingriff in das Messgerät.
+        \item \textbf{Justierung: } Messgerät wird so eingestellt, dass es den wahren Wert anzeigt.
+            Eingriff in das Messgerät durch Änderung der Anzeige.
+        \item \textbf{Eichung: } Zusammenhang zwischen Messwert und wahrem Wert herstellen unter staatlicher Hoheit.
+    \end{itemize}
+
+\section{logarithmische Maße}
+    \textbf{Relative Maße}
+        \begin{itemize}
+            \item \textbf{Leistungen: } \(V_{dB} = 10 \text{ dB } \cdot \log_{10}\left(\frac{P_2}{P_1}\right) \)
+            \item \textbf{Feldgrößen: } \(V_{dB} = 20 \text{ dB } \cdot \log_{10}\left(\frac{U_2}{U_1}\right) \)
+        \end{itemize}
+
+    \textbf{Absolute Maße}
+        \begin{itemize}
+            \item \textbf{Leistung: } \(P_{dBm} = 10 \text{ dB } \cdot \log_{10}\left(\frac{P}{1mW}\right) \)
+            \item \textbf{Spannung: } \(U_{dBm} = 20 \text{ dB } \cdot \log_{10}\left(\frac{U}{1mV}\right) \)
+        \end{itemize}
+    
+    \textbf{Verstärkungen linear multiplizieren, Leistungen/Feldgrößen linear addieren}
+
+\section{Rechengrößen}
+    \begin{itemize}
+        \item \textbf{Scheitelwert (peak): } \(\hat{u}\) Betragsmäßig größter Wert.
+        \item \textbf{Schwingungbreite (peak-to-peak): } \(u_{pp} = u_{max} - u_{min}\)
+        \item \textbf{Gleichanteil: } \(\bar{u} = \frac{1}{T} \int_{0}^{T} u(t) dt\)
+        \item \textbf{Gleichrichtwert: } \(\bar{\left|u\right|} = \frac{1}{T} \int_{0}^{T} \left|u(t)\right| dt\)
+        \item \textbf{Effektivwert: } \(U = \sqrt{\frac{1}{T} \int_{0}^{T} u^2(t) dt}\)\\
+            additive Überlagerung: \(U = \sqrt{U_1^2 + U_2^2 + ... }\)
+        \item \textbf{Scheitelfaktor: } \(S = \frac{\hat{u}}{U}\)
+        \item \textbf{Formfaktor: } \(F = \frac{U}{\bar{\left|u\right|}}\)
+        \item \textbf{Welligkeit: } \(w = \frac{U_{\sim}}{\bar{\left|u\right|}}\)
+        \item \textbf{Klirrfaktor: } \(k = \frac{\sqrt{\sum_{i=2}^{\inf} U_i^2}}{\sqrt{\sum_{i=1}^{\inf} U_i^2}} = \frac{\sqrt{U_{\sim}^2 - U_1^2}}{U_{\sim}}\)
+    \end{itemize}
+
+\section{Fehler}
+    \begin{itemize}
+        \item \textbf{Gültige Stellen eines Messgeräts: } \(Z = \log_{10} \left(Count\right)\), Count = Anzahl anzeigbarer Messwerte
+        \item \textbf{Absoluter Fehler: } \(X = x_{Mess} - x_{wahr}\)
+        \item \textbf{Relative Fehler: } \(F = \frac{X}{x_{wahr}}\)
+        \item \textbf{systematischer Fehler: } immer gleicher Fehler, z.B. durch falsche Kalibrierung
+        \item \textbf{statistischer Fehler: } unvorhersehbare Abweichungen, z.B. durch Rauschen
+        \item \textbf{Quantisierungfehler: } weder statistisch noch systematisch, durch endliche Auflösung des Messgeräts\\
+            \(\Delta = \pm \frac{1}{2} \cdot \text{Auflösung}\)
+    \end{itemize}
+
+\section{Mittelwerte}
+    \textbf{Arithmetisches Mittel: } \(\bar{x} = \frac{1}{n} \sum_{i=1}^{n} x_i\)\\
+    \textbf{Geometrisches Mittel: } \(\bar{x}_{geo} = \sqrt[n]{\prod_{i=1}^{n} x_i}\)\\
+
+    \textbf{Medianwert: } Wert, bei dem die Hälfte der Messungen einen kleineren oder gleichen Wert und die andere Hälfte der Messungen einen größeren oder gleichen Wert besitzt\\
+    \textbf{Modalwert: } Wert, der am häufigsten vorkommt.
+
+\section{Regressionsgerade}
+    \(y = mx + b\)
+
+    \(S_{XX} = \sum_{i=1}^{n} (x_i - \bar{x})^2\)\\
+    \(S_{YY} = \sum_{i=1}^{n} (y_i - \bar{y})^2\)\\
+    \(S_{XY} = \sum_{i=1}^{n} (x_i - \bar{x})(y_i - \bar{y})\)
+
+    \(m = \frac{S_{XY}}{S_{XX}}\)
+    \(b = \bar{y} - m \cdot \bar{x}\)
+
+    \textbf{Korrelationskoeffizient: } \(r = \frac{S_{XY}}{\sqrt{S_{XX} \cdot S_{YY}}}\)
+
+    \begin{table}[H]
+        \begin{tabular}{l|l l|c c c c c}
+            &\(x_i\) & \(y_i\) & \(x_i - \bar{x}\) & \(y_i - \bar{y}\) & \((x_i - \bar{x})^2\) & \((y_i - \bar{y})^2\) & \((x_i - \bar{x})(y_i - \bar{y})\)\\
+            \hline
+            & & & & & & & \\
+            \hline
+            \(\sum\)& & & & & & & \\
+        \end{tabular}
+    \end{table}
+
+\section{Verteilungen}
+    \subsection{Gleichverteilung}
+        Die Wahrscheinlichkeit für jedes Ereignis ist gleich groß.\\
+        \(p(x_i) = \frac{1}{n}\), n = Zahl möglicher Zustände\\
+
+    \subsection{Gaußverteilung}
+        \textbf{Wahrscheinlichkeitsdichtefunktion: } 
+        \(p(x) = \frac{1}{\sigma \sqrt{2 \pi}} e^{-\frac{(x - \mu)^2}{2 \sigma^2}}\)\\
+        \textbf{Erwartungswert: } \(\bar{x} = \frac{1}{n} \sum_{i=1}^{n} x_i\)\\
+        \textbf{Standardabweichung: } \(\sigma = \sqrt{\frac{1}{n - 1} \sum_{i=1}^{n} (x_i - \bar{x})^2}\)
+
+        \begin{table}[H]
+            \centering
+            \begin{tabular}{c|c}
+                Intervall & Wahrscheinlichkeit \\
+                \hline
+                \(0,67s\) & 50\% \\
+                \(1s\) & 68,27\% \\
+                \(1,96s\) & 95\% \\
+                \(2s\) & 95,45\% \\
+                \(2,58s\) & 99\% \\
+                \(3s\) & 99,73\% \\
+                \(4s\) & 99,99\% \\
+            \end{tabular}
+        \end{table}
+
+\section{Parallelwandler}
+    \textbf{Bits: } n\\
+    \textbf{Auflösung: } \(\Delta U = \frac{U_{max} - U_{min}}{2^n}\)\\
+    \textbf{Quantisierungsfehler: } \(\pm \frac{1}{2} \Delta U\)
+
+    \begin{itemize}
+        \item \(2^n - 1\) Komparatoren nötig
+        \item Ist Eingangsspannung größer als die Referenzspannung des Komparators, so schaltet dieser auf HIGH
+    \end{itemize}
+
+    Vorteile:
+    \begin{itemize}
+        \item sehr schnell
+        \item kein Abtasten durch serielle Vergleiche nötig
+    \end{itemize}
+    Nachteile:
+    \begin{itemize}
+        \item Komparatorenzahl wächst exponentiell mit n
+    \end{itemize}
+
+    \begin{figure}[H]
+        \centering
+        \includegraphics[width=\textwidth]{../Bilder/Parallelwandler.png}
+    \end{figure}
+
+\section{A/D-Wandlerfehler}
+
+\begin{itemize}
+    \item \textbf{Quantisierungfehler: } endliche Auflösung des Wandlers \(\pm \frac{1}{2} \Delta U\)
+    \item \textbf{Offsetfehler: } 0V am Eingang wird nicht als 0 angezeigt
+    \item \textbf{Missing Codes: } bestimmte Digitalwerte werden nie angezeigt
+    \item \textbf{Rauschen: } zufällige Abweichungen durch Störungen
+    \item \textbf{Einschwingzeit: } Zeit, bis der Wandler den neuen Wert anzeigt
+    \item \textbf{Jitter: } Schwankungen der Abtastzeit
+\end{itemize}
+
+\section{Widerstandsmessung}
+
+    \subsection{Spannungsrichtige Messung}
+        \begin{figure}[H]
+            \centering
+            \includegraphics[width=0.5\textwidth]{../Bilder/Spannungsrichtige_Messung.png}
+        \end{figure}
+        \textbf{Fehler vernachlässigbar wenn} \(R_V \gg R_X\)\\
+        \textbf{Korrektur des Messfehlers: }
+            \begin{align*}
+                R_M = \frac{U_M}{I_M} = \frac{U_M}{I_X + I_V}\\
+                R_X = \frac{1}{\frac{1}{R_M} - \frac{1}{R_V}}
+            \end{align*}
+            
+    \subsection{Stromrichtige Messung}
+        \begin{figure}[H]
+            \centering
+            \includegraphics[width=0.5\textwidth]{../Bilder/Stromrichtige_Messung.png}
+        \end{figure}
+        \textbf{Fehler vernachlässigbar wenn} \(R_A \ll R_X\)\\
+        \textbf{Korrektur des Messfehlers: }
+            \begin{align*}
+                R_M = \frac{U_M}{I_M} = \frac{U_X + U_A}{I_M}\\
+                R_X = R_M - R_A
+            \end{align*}
+
+\section{Multimeter AC/DC}
+
+    \begin{itemize}
+        \item \textbf{DC-Stellung: } Gleichanteil
+        \item \textbf{AC-Stellung true-RMS: } Effektivwert des Wechselanteils
+        \item \textbf{AC-Stellung nicht-true-RMS: } Gleichrichtwert \(\bar{\left|u\right|}\) der Wechselgröße mal Formfaktor \(F = 1,11\)
+    \end{itemize}
+
+\section{Wheatstonesche Brücke}
+
+    \begin{figure}[H]
+        \centering
+        \includegraphics[width=\textwidth]{../Bilder/Wheatstone_unbelastet.png}
+        \includegraphics[width=\textwidth]{../Bilder/Wheatstone_belastet.png}
+    \end{figure}
+
+\section{Oszilloskop Fehler}
+
+    \textbf{Abtastfrequenz: } \(f_{Abtast} \ge 2 \cdot f_0\) \\
+    \textbf{Auflösung des A/D-Wandlers: } \(\Delta U = \frac{U_{max} - U_{min}}{2^n}\)\\
+    \textbf{Quantisierungsfehler: } \(\pm \frac{1}{2} \Delta U\)
+
+    \begin{figure}[H]
+        \centering
+        \includegraphics[width=\textwidth]{../Bilder/Oszi_Kennlinie.png}
+    \end{figure}
+
+\section{Lissajous-Figuren}
+    \textbf{Sinusspannungen gleicher Frequenz mit unterschiedlicher Phasendifferenz: }\\
+    \begin{figure}[H]
+        \centering
+        \includegraphics[width=0.8\textwidth]{../Bilder/Lissajous_Phasen.png}
+    \end{figure}
+    \begin{align*}
+        \Delta \varphi = \arcsin\left(\frac{u_y(u_x = 0)}{\hat{u}_y}\right)
+    \end{align*}
+
+    \textbf{Sinusspannungen unterschiedlicher Frequenz}
+    \begin{figure}[H]
+        \centering
+        \includegraphics[width=0.8\textwidth]{../Bilder/Lissajous_Frequenz.png}
+    \end{figure}
+    \begin{align*}
+        \frac{f_x}{f_y} = \frac{n_x}{n_y}
+    \end{align*}
+    \(n_x\): Anzahl der Schnittpunkte mit der x-Achse\\
+    \(n_y\): Anzahl der Schnittpunkte mit der y-Achse
+
+\section{Tastkopf}
+    \begin{figure}[H]
+        \centering
+        \includegraphics[width=0.7\textwidth]{../Bilder/Tastkopf.png}
+    \end{figure}
+    Für Frequenzunabhängigkeit muss gelten:
+    \begin{align*}
+        R_{T} \cdot C_{T} = R_{E} \cdot (C_K + C_E)
+    \end{align*}
+    \begin{figure}[H]
+        \centering
+        \includegraphics[width=0.7\textwidth]{../Bilder/Tastkopf_Kompensation.png}
+    \end{figure}
+    \begin{itemize}
+        \item b: unterkompensiert, \(C_T\) zu klein
+        \item c: korrekt kompensiert
+        \item d: überkompensiert, \(C_T\) zu groß
+    \end{itemize}
+
+\section{Atomuhr}
+    \textbf{DCF77-Funksignal: }
+    \begin{figure}[H]
+        \centering
+        \includegraphics[width=0.5\textwidth]{../Bilder/Atomuhr.png}
+    \end{figure}
+    \begin{itemize}
+        \item Bits 0-58: 0=100ms, 1=200ms Absenkung der Amplitude
+        \item Bit 59: keine Absenkung (Minutensignal)
+    \end{itemize}
+
+\section{Frequenz- und Periodenmessung}
+    \textbf{Frequenzmessung}
+    \begin{itemize}
+        \item Für hohe Frequenzen geeignet
+        \item Eingangssignal in Rechteck umwandeln
+        \item Zählen, wie viele Perioden des Messsignals in eine feste Torzeit passen
+        \item \(f_x = \frac{z}{t_T}\)
+    \end{itemize}
+
+    \textbf{Periodenmessung}
+    \begin{itemize}
+        \item Für niedrige Frequenzen geeignet
+        \item Eingangssignal in Rechteck umwandeln
+        \item Zählen, wie viele Clock-Pulse in eine Periode des Messsignals passen
+        \item \(t_x = z \cdot t_0\)
+    \end{itemize}
+
+\section{Spektrum Licht}
+
+    \begin{figure}[H]
+        \includegraphics[width=0.6\textwidth]{../Bilder/Licht.png}
+    \end{figure}
+
+    \begin{align*}
+        f &= \frac{c}{\lambda}\\
+        f_{max} &= 7,9 \cdot 10^{14} Hz \text{ (violett)}\\
+        f_{min} &= 4 \cdot 10^{14} Hz \text{ (rot)}
+    \end{align*}
+
+\section{Operationsverstärker}
+    \textbf{Idealer Operationsverstärker: }
+    \begin{itemize}
+        \item unendliche Verstärkung
+        \item unendliche Eingangsimpedanz
+        \item keine Ausgangsimpedanz
+        \item unendliche Bandbreite
+    \end{itemize}
+
+    \textbf{Invertierender Verstärker: }
+    \begin{figure}[H]
+        \centering
+        \includegraphics[width=0.5\textwidth]{../Bilder/OPV_Invertierend.png}
+    \end{figure}
+    \begin{align*}
+        V = \frac{U_A}{U_E} = -\frac{R_2}{R_1}
+    \end{align*}
+
+    \textbf{Nicht-invertierender Verstärker: }
+    \begin{figure}[H]
+        \centering
+        \includegraphics[width=0.5\textwidth]{../Bilder/OPV_NichtInvertierend.png}
+    \end{figure}
+    \begin{align*}
+        V = \frac{U_A}{U_E} = 1 + \frac{R_2}{R_1}
+    \end{align*}
+
+    \textbf{Addierer}
+    \begin{figure}[H]
+        \centering
+        \includegraphics[width=0.5\textwidth]{../Bilder/OPV_Addierer.png}
+    \end{figure}
+    \begin{align*}
+        u_A = -\left(u_1 \cdot \frac{R_3}{R_1} + u_2 \cdot \frac{R_3}{R_2}\right)
+    \end{align*}
+
+    \textbf{Subtrahierer}
+    \begin{figure}[H]
+        \centering
+        \includegraphics[width=0.5\textwidth]{../Bilder/OPV_Subtrahierer.png}
+    \end{figure}
+    \begin{align*}
+        u_A = u_2 \cdot \frac{R_4}{R_1} \cdot \frac{R_1 + R_3}{R_2 + R_4} - u_1 \cdot \frac{R_3}{R_1}
+    \end{align*}
+
+    \textbf{Komparator}
+    \begin{figure}[H]
+        \centering
+        \includegraphics[width=0.5\textwidth]{../Bilder/OPV_Komparator.png}
+    \end{figure}
+    \begin{align*}
+        \text{Wenn } u_E > u_R \text{, dann } u_A \approx +U_{B}\\
+        \text{Wenn } u_E < u_R \text{, dann } u_A \approx -U_{B}
+    \end{align*}
+
+    \textbf{Schmitt-Trigger}
+    \begin{figure}[H]
+        \centering
+        \includegraphics[width=0.5\textwidth]{../Bilder/OPV_SchmittTrigger.png}
+    \end{figure}
+    \begin{align*}
+        u_{E,ein} = u_{A,min} \cdot \frac{R_1}{R_1 + R_2}\\
+        u_{E,aus} = u_{A,max} \cdot \frac{R_1}{R_1 + R_2}\\
+        \text{wobei } u_{A,max} \approx +U_B \text{ und } u_{A,min} \approx -U_B
+    \end{align*}
+    Der Schmitt-Trigger ist die einzige OPV-Schaltung mit Rückkopplung am nicht-invertierenden Eingang.
